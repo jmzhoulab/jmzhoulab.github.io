@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="周家木">
+  <meta name="date" content="2026-12-04T17:25:42+08:00">
+  <meta name="description" content="Jiamu Zhou (周家木) at OPPO Research Institute. Research on LLM agents, mobile GUI agents, function calling, and agent evaluation.">
+  <meta name="theme-color" content="#f6f8fd">
+  <title>Jiamu Zhou | Research</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f6f8fd;
+      --surface: #fff;
+      --ink: #101e33;
+      --muted: #465873;
+      --rule: #dbe3f0;
+      --accent: #1749b1;
+      --focus: #2e64d4;
+      --navy: #10294f;
+      --serif: Georgia, Cambria, 'Times New Roman', serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--background); line-height: 1.6; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 3px; }
+    p, h1, h2, h3 { margin-top: 0; }
+    .wrap { width: min(69rem, calc(100% - 4rem)); margin-inline: auto; }
+    .skip-link { position: fixed; z-index: 1; top: 1rem; left: 1rem; padding: .65rem 1rem; background: var(--surface); transform: translateY(-250%); }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner { min-height: 4.65rem; display: flex; align-items: center; justify-content: space-between; gap: .9rem 2rem; }
+    .wordmark { font-weight: 720; color: var(--ink); white-space: nowrap; text-decoration: none; }
+    .site-nav { display: flex; gap: .65rem 1.75rem; flex-wrap: wrap; font-size: .9375rem; }
+    .site-nav a { color: var(--muted); text-decoration: none; }
+    .site-nav a:hover, .wordmark:hover { color: var(--accent); text-decoration: underline; }
+
+    .hero { padding-block: clamp(3.75rem, 8vw, 6.7rem); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
+    .affiliation { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.2rem; color: var(--accent); font-size: .9rem; font-weight: 730; letter-spacing: .045em; }
+    .affiliation::before { content: ''; width: 1.65rem; height: 2px; background: currentColor; }
+    h1 { margin-bottom: .45rem; font: 400 clamp(3.6rem, 8vw, 7.1rem)/.98 var(--serif); letter-spacing: -.07em; }
+    .chinese-name { margin-bottom: 1.35rem; font-size: 1.3rem; color: var(--muted); letter-spacing: .12em; }
+    .bio { max-width: 33rem; margin-bottom: 1.65rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.18rem); }
+    .scholar-button { display: inline-flex; align-items: center; min-height: 2.85rem; padding: .55rem 1.18rem; border: 1px solid var(--accent); border-radius: .45rem; background: var(--accent); color: #fff; font-weight: 680; text-decoration: none; }
+    .scholar-button:hover { background: var(--navy); border-color: var(--navy); }
+
+    .interests { align-self: stretch; display: grid; align-content: center; padding: clamp(1.6rem, 4vw, 2.7rem); border-radius: .9rem; color: #fff; background: radial-gradient(ellipse at 96% 5%, #285baf, transparent 63%), linear-gradient(145deg, #173b79, #11274b 78%); }
+    .interests h2 { margin-bottom: 1.2rem; color: #dbe8ff; font-size: .94rem; font-weight: 640; letter-spacing: .045em; }
+    .interests ul { margin: 0; padding: 0; list-style: none; }
+    .interests li { padding-block: .58rem; border-top: 1px solid #b2ccff55; font: 400 clamp(1.16rem, 2.4vw, 1.45rem)/1.3 var(--serif); }
+    .interests li:last-child { padding-bottom: 0; }
+
+    .publications { border-block: 1px solid var(--rule); background: var(--surface); padding-block: clamp(3rem, 6vw, 5rem); }
+    .section-heading { margin: 0 0 1.5rem; font: 400 clamp(2.2rem, 4.5vw, 3.25rem)/1.1 var(--serif); letter-spacing: -.045em; }
+    .paper { display: grid; grid-template-columns: 10.25rem minmax(0, 1fr); align-items: start; gap: .6rem 2rem; border-top: 1px solid var(--rule); padding-block: 1.35rem 1.55rem; }
+    .paper:last-of-type { border-bottom: 1px solid var(--rule); }
+    .venue { color: var(--accent); font-size: .9rem; font-weight: 710; margin: .24rem 0 0; }
+    .paper h3 { margin-bottom: .36rem; font: 400 clamp(1.35rem, 2.5vw, 1.65rem)/1.25 var(--serif); letter-spacing: -.02em; }
+    .paper h3 a { color: var(--ink); text-decoration-color: transparent; }
+    .paper h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+    .paper-summary { max-width: 52rem; margin-bottom: .52rem; color: var(--muted); }
+    .paper-links { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: .9rem; font-weight: 640; }
+
+    .site-footer { display: flex; justify-content: space-between; align-items: center; gap: .65rem 1.3rem; padding-block: 1.65rem; color: var(--muted); font-size: .875rem; }
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 48rem) {
+      .wrap { width: calc(100% - 2.5rem); }
+      .hero { grid-template-columns: minmax(0, 1fr); padding-block: 3rem; }
+      .interests { max-width: 35rem; }
+      .paper { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 26rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .header-inner { align-items: flex-start; flex-direction: column; padding-block: .9rem; }
+      .site-nav { gap: .65rem 1.2rem; }
+      .site-footer { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">Jiamu Zhou</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" id="research" aria-labelledby="page-title">
+      <div>
+        <p class="affiliation">OPPO Research Institute</p>
+        <h1 id="page-title">Jiamu Zhou</h1>
+        <p class="chinese-name" lang="zh-Hans">周家木</p>
+        <p class="bio">I work on language model agents for mobile devices. My research focuses on how agents navigate mobile interfaces, call tools reliably, and handle multi-turn tasks.</p>
+        <a class="scholar-button" href="https://scholar.google.com/citations?hl=en&amp;user=8C8XW8EAAAAJ">Google Scholar</a>
+      </div>
+      <aside class="interests" aria-labelledby="interest-title">
+        <h2 id="interest-title">Research interests</h2>
+        <ul>
+          <li>LLM Agents</li>
+          <li>Mobile GUI Agents</li>
+          <li>Function Calling</li>
+          <li>On-Device LLMs</li>
+          <li>Agent Evaluation</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="publications" id="publications" aria-labelledby="publications-title">
+      <div class="wrap">
+        <h2 class="section-heading" id="publications-title">Selected publications</h2>
+
+        <article class="paper">
+          <p class="venue">NeurIPS 2025</p>
+          <div>
+            <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/3994410d63ec68ce9a66011a34c9a2c4-Abstract-Conference.html">MobileUse: A Hierarchical Reflection-Driven GUI Agent for Autonomous Mobile Operation</a></h3>
+            <p class="paper-summary">A mobile GUI agent that uses reflection at multiple time scales to detect and recover from errors during long tasks.</p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2507.16853" aria-label="MobileUse on arXiv">arXiv</a>
+              <a href="https://github.com/MadeAgents/mobile-use" aria-label="MobileUse code on GitHub">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="paper">
+          <p class="venue">Findings of ACL 2025</p>
+          <div>
+            <h3><a href="https://aclanthology.org/2025.findings-acl.175/">HammerBench: Fine-Grained Function-Calling Evaluation in Real Mobile Assistant Scenarios</a></h3>
+            <p class="paper-summary">A benchmark for evaluating function calling turn by turn in realistic conversations with mobile assistants.</p>
+            <div class="paper-links"><a href="https://aclanthology.org/2025.findings-acl.175.pdf" aria-label="HammerBench PDF">PDF</a></div>
+          </div>
+        </article>
+
+        <article class="paper">
+          <p class="venue">ICLR 2025</p>
+          <div>
+            <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/d45e0bfb5a39477d56b55c0824200008-Abstract-Conference.html">Robust Function-Calling for On-Device Language Model via Function Masking</a></h3>
+            <p class="paper-summary">Hammer uses function masking to reduce reliance on function names and improve tool calling in on-device language models.</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2410.04587" aria-label="Hammer on arXiv">arXiv</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Jiamu Zhou <span lang="zh-Hans">周家木</span></p>
+    <p>Created <time datetime="2026-12-04T17:25:42+08:00">December 4, 2026</time></p>
+  </footer>
+</body>
+</html>
